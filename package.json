@@ -1,0 +1,20 @@
+{
+  "name": "feedback-analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered feedback aggregation tool for Cloudflare PM assignment",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "d1:create": "wrangler d1 create feedback-db",
+    "d1:init": "wrangler d1 execute feedback-db --remote --command 'CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, content TEXT NOT NULL, user TEXT, timestamp TEXT NOT NULL, sentiment TEXT, themes TEXT)'"
+  },
+  "keywords": ["cloudflare", "workers", "ai", "feedback"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.94.0"
+  }
+}
